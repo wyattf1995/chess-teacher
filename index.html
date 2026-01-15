@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chess Teacher</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Start Screen -->
+    <div id="start-screen" class="screen active">
+        <div class="container">
+            <h1>Chess Teacher</h1>
+            <p class="subtitle">Learn openings as you play</p>
+
+            <div class="settings-group">
+                <h2>Game Duration</h2>
+                <div class="button-group" id="duration-group">
+                    <button class="option-btn" data-duration="1">1 min</button>
+                    <button class="option-btn" data-duration="3">3 min</button>
+                    <button class="option-btn selected" data-duration="5">5 min</button>
+                    <button class="option-btn" data-duration="10">10 min</button>
+                    <button class="option-btn" data-duration="15">15 min</button>
+                    <button class="option-btn" data-duration="30">30 min</button>
+                </div>
+            </div>
+
+            <div class="settings-group">
+                <h2>Increment (per move)</h2>
+                <div class="button-group" id="increment-group">
+                    <button class="option-btn selected" data-increment="0">0 sec</button>
+                    <button class="option-btn" data-increment="1">1 sec</button>
+                    <button class="option-btn" data-increment="2">2 sec</button>
+                    <button class="option-btn" data-increment="3">3 sec</button>
+                    <button class="option-btn" data-increment="5">5 sec</button>
+                    <button class="option-btn" data-increment="10">10 sec</button>
+                </div>
+            </div>
+
+            <div class="settings-group">
+                <h2>Play as</h2>
+                <div class="button-group" id="color-group">
+                    <button class="option-btn selected" data-color="white">White</button>
+                    <button class="option-btn" data-color="black">Black</button>
+                    <button class="option-btn" data-color="random">Random</button>
+                </div>
+            </div>
+
+            <button id="start-btn" class="primary-btn">Start Game</button>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen">
+        <div class="game-container">
+            <div class="game-info">
+                <div class="clock black-clock" id="black-clock">5:00</div>
+                <div class="player-info">
+                    <span class="player-name">Black</span>
+                </div>
+            </div>
+
+            <div class="board-section">
+                <div class="opening-display" id="opening-display">
+                    <span class="opening-label">Opening:</span>
+                    <span class="opening-name" id="opening-name">Starting Position</span>
+                </div>
+                <div id="board" class="chess-board"></div>
+                <div class="move-history" id="move-history"></div>
+            </div>
+
+            <div class="game-info">
+                <div class="player-info">
+                    <span class="player-name">White</span>
+                </div>
+                <div class="clock white-clock" id="white-clock">5:00</div>
+            </div>
+
+            <div class="game-controls">
+                <button id="resign-btn" class="control-btn">Resign</button>
+                <button id="draw-btn" class="control-btn">Offer Draw</button>
+                <button id="new-game-btn" class="control-btn">New Game</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Over Modal -->
+    <div id="game-over-modal" class="modal">
+        <div class="modal-content">
+            <h2 id="game-result">Game Over</h2>
+            <p id="game-result-reason"></p>
+            <button id="play-again-btn" class="primary-btn">Play Again</button>
+        </div>
+    </div>
+
+    <script src="openings.js"></script>
+    <script src="chess.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
